@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: your_app_name
+  servlet:
+    multipart:
+      max-file-size: 1GB
+      max-request-size: 1GB
+  mail:
+      host: ${mail_host}
+      port: ${mail_port}
+      username: user_name
+      password: password
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/${you_database_name}
+    username: db_name
+    password: db_pwd
+  jpa:
+    hibernate:
+      ddl-auto: none
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    baseline-on-migrate: true
+    enabled: true
+    baseline-description: "init"
+    baseline-version: 0
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 1
+
+server:
+  port: 8080
+  servlet:
+    context-path: /your_app_name
+auth:
+  jwt-signing-key: ${jwt-signing-key}
+
+application:
+  cors:
+    allowed-origins: "*"
+    allowed-methods: "GET, POST, PUT, OPTIONS, DELETE, PATCH"
+    allowed-headers: "Origin, Content-Type, Accept, Authorization"
+    allow-credentials: false
+
+logging:
+  level:
+    root: info
+    web: info
