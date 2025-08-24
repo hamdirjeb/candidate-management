@@ -116,17 +116,6 @@ public class CandidateController {
         return ResponseEntity.ok("Files Sync");
     }
 
-//    @GetMapping("/downloadBasicFilesZipped")
-//    public ResponseEntity<Resource> downloadBasicFilesZipped(@RequestParam Integer candidateId, @RequestParam String candidateName, @RequestParam String type) throws IOException {
-//        FileUtils.cleanDirectory(new java.io.File("src/main/resources/pdfOutputDocs"));
-//        service.prepareBasicFileToZipFolder(candidateId, candidateName, type);
-//        Resource resource = new FileSystemResource("src/main/resources/pdfOutputDocs/" + candidateName + ".zip");
-//        return ResponseEntity.ok()
-//            .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + candidateName + ".zip\"")
-//            .contentType(MediaType.APPLICATION_OCTET_STREAM)
-//            .body(resource);
-//    }
-
     @GetMapping("/downloadBasicFilesZipped")
     public ResponseEntity<String> downloadBasicFilesZipped(@RequestParam Integer candidateId, @RequestParam String candidateName, @RequestParam String type) throws IOException {
         FileUtils.cleanDirectory(new java.io.File("src/main/resources/pdfOutputDocs"));
@@ -216,30 +205,7 @@ public class CandidateController {
     public ModelAndView confirmEmail(@PathVariable("id") Integer id) {
         ModelAndView modelAndView = new ModelAndView();
         service.confirmEmail(id);
-//        return ResponseEntity.ok("candidate email confirmed");
         modelAndView.setViewName("confirm-email");
         return modelAndView;
     }
-
-//    @GetMapping("/confirm/{id}")
-//    public ModelAndView confirmEmail(@PathVariable("id") Integer id) {
-//        ModelAndView modelAndView = new ModelAndView();
-//        service.confirmEmail(id);
-//        modelAndView.setViewName("confirm-email");
-//        return modelAndView;
-//    }
-
-//    @GetMapping("/updateProcessLevel")
-//    public ResponseEntity<String> updateProcessLevel() {
-//        service.updateProcessLevel();
-//        return ResponseEntity.ok("process updated");
-//    }
-
-    //cron job
-//    @GetMapping("/sendReminder")
-//    public ResponseEntity<Map<String, List<String>>> sendReminder() {
-//        return ResponseEntity.ok(service.sendReminder());
-//    }
-
-
 }
